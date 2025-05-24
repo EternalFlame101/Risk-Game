@@ -47,10 +47,17 @@ public class MapEngine {
     Scanner scanner = Utils.scanner;
     MessageCli.INSERT_COUNTRY.printMessage();
 
-    String countryName = scanner.nextLine().trim();
+    String countryName = scanner.nextLine().trim().toLowerCase();
+    countryName = Utils.capitalizeFirstLetterOfEachWord(countryName);
     Country country = mapGraph.getCountryByName(countryName);
 
-    MessageCli.INVALID_COUNTRY.printMessage(countryName);
+    while (country == null) {
+      MessageCli.INVALID_COUNTRY.printMessage(countryName);
+      MessageCli.INSERT_COUNTRY.printMessage();
+      countryName = scanner.nextLine().trim().toLowerCase();
+      countryName = Utils.capitalizeFirstLetterOfEachWord(countryName);
+      country = mapGraph.getCountryByName(countryName);
+    }
 
     String continent = country.getContinent();
     int fuelCost = country.getFuelCost();
