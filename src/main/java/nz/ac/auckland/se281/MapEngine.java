@@ -1,7 +1,7 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -148,49 +148,24 @@ public class MapEngine {
     MessageCli.ROUTE_INFO.printMessage(routeBuilder.toString());
 
     // Calculate the total fuel cost for the route
-    int asiaFuelCost = 0;
-    int africaFuelCost = 0;
-    int europeFuelCost = 0;
-    int northAmericaFuelCost = 0;
-    int southAmericaFuelCost = 0;
-    int australiaFuelCost = 0;
+    Map<String, Integer> continents = new LinkedHashMap<>();
 
     for (Country country : route) {
       String continent = country.getContinent();
 
-      // Skip the fuel cost for the start and end countries
+      // Skip fuel cost for start and end countries
       if (!country.equals(startCountry) && !country.equals(endCountry)) {
-        switch (continent.toLowerCase()) {
-          case "asia":
-            asiaFuelCost += country.getFuelCost();
-            break;
-          case "africa":
-            africaFuelCost += country.getFuelCost();
-            break;
-          case "europe":
-            europeFuelCost += country.getFuelCost();
-            break;
-          case "north america":
-            northAmericaFuelCost += country.getFuelCost();
-            break;
-          case "south america":
-            southAmericaFuelCost += country.getFuelCost();
-            break;
-          case "australia":
-            australiaFuelCost += country.getFuelCost();
-            break;
+        if (!continents.containsKey(continent)) {
+          continents.put(continent, 0);
+        }
+        continents.put(continent, continents.get(continent) + country.getFuelCost());
+      } else {
+        // Ensure start and end continent are in map (if not already)
+        if (!continents.containsKey(continent)) {
+          continents.put(continent, 0);
         }
       }
     }
-
-    Map<String, Integer> continents = new HashMap<>();
-
-    continents.put("Asia", asiaFuelCost);
-    continents.put("Africa", africaFuelCost);
-    continents.put("Europe", europeFuelCost);
-    continents.put("North America", northAmericaFuelCost);
-    continents.put("South America", southAmericaFuelCost);
-    continents.put("Australia", australiaFuelCost);
 
     List<String> visitedContinents = new ArrayList<>();
 
