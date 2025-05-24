@@ -170,11 +170,20 @@ public class MapEngine {
     List<String> visitedContinents = new ArrayList<>();
 
     int totalFuelCost = 0;
+    int maxFuelCost = 0;
+    String maxFuelContinent = "";
 
     // Format the visited continents with their fuel costs
     for (Map.Entry<String, Integer> entry : continents.entrySet()) {
       visitedContinents.add(entry.getKey() + " (" + entry.getValue() + ")");
       totalFuelCost += entry.getValue();
+
+      // Check for the continent with the maximum fuel cost
+      // If the current continent's fuel cost is greater than the max, update it
+      if (entry.getValue() > maxFuelCost) {
+        maxFuelCost = entry.getValue();
+        maxFuelContinent = entry.getKey() + " (" + entry.getValue() + ")";
+      }
     }
 
     StringBuilder continentsBuilder = displayListFormatter(visitedContinents, s -> s);
@@ -182,6 +191,8 @@ public class MapEngine {
     MessageCli.CONTINENT_INFO.printMessage(continentsBuilder.toString());
 
     MessageCli.FUEL_INFO.printMessage(String.valueOf(totalFuelCost));
+
+    MessageCli.FUEL_CONTINENT_INFO.printMessage(maxFuelContinent);
   }
 
   public <T> StringBuilder displayListFormatter(List<T> items, Function<T, String> adapter) {
