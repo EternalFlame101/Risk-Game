@@ -169,13 +169,19 @@ public class MapEngine {
 
     List<String> visitedContinents = new ArrayList<>();
 
+    int totalFuelCost = 0;
+
+    // Format the visited continents with their fuel costs
     for (Map.Entry<String, Integer> entry : continents.entrySet()) {
       visitedContinents.add(entry.getKey() + " (" + entry.getValue() + ")");
+      totalFuelCost += entry.getValue();
     }
 
     StringBuilder continentsBuilder = displayListFormatter(visitedContinents, s -> s);
 
     MessageCli.CONTINENT_INFO.printMessage(continentsBuilder.toString());
+
+    MessageCli.FUEL_INFO.printMessage(String.valueOf(totalFuelCost));
   }
 
   public <T> StringBuilder displayListFormatter(List<T> items, Function<T, String> adapter) {
