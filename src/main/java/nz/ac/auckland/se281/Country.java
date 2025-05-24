@@ -6,7 +6,7 @@ import java.util.Set;
 public class Country {
   private String name;
   private String continent;
-  private int fuel_cost;
+  private int fuelCost;
   private Set<Country> neighbours;
 
   /**
@@ -16,10 +16,10 @@ public class Country {
    * @param continent the continent where the country is located
    * @param fuel_cost the fuel cost associated with the country
    */
-  public Country(String name, String continent, int fuel_cost) {
+  public Country(String name, String continent, int fuelCost) {
     this.name = name;
     this.continent = continent;
-    this.fuel_cost = fuel_cost;
+    this.fuelCost = fuelCost;
     this.neighbours = new LinkedHashSet<>();
   }
 
@@ -32,24 +32,25 @@ public class Country {
   }
 
   public int getFuelCost() {
-    return fuel_cost;
+    return fuelCost;
   }
 
   public Set<Country> getNeighbours() {
     return neighbours;
   }
 
+  // Overrides the toString method to provide a string representation of the Country object.
   @Override
   public String toString() {
     return "Country{"
-        + "name='"
-        + name
+        + "Name ='"
+        + name // Use single quotes for string representation
         + '\''
-        + ", continent='"
-        + continent
+        + ", Continent ='"
+        + continent // Use single quotes for string representation
         + '\''
-        + ", fuel_cost="
-        + fuel_cost
+        + ", Fuel Cost ="
+        + fuelCost // Use camelCase for fuel cost
         + '}';
   }
 
@@ -57,17 +58,24 @@ public class Country {
   public int hashCode() {
     int result = name.hashCode();
     result = 31 * result + continent.hashCode();
-    result = 31 * result + fuel_cost;
+    result = 31 * result + fuelCost;
     return result;
   }
 
+  // Overrides the equals method to compare Country objects based on their name, continent, and fuel
+  // cost.
   @Override
   public boolean equals(Object obj) {
-    if (this == obj) return true;
-    if (!(obj instanceof Country)) return false;
+    if (this == obj) {
+      return true; // Check if the same object reference
+    }
+    if (!(obj instanceof Country) || obj == null) {
+      return false; // Check if the object is not a Country or is null
+    }
+
     Country other = (Country) obj;
     return name.equals(other.name)
         && continent.equals(other.continent)
-        && fuel_cost == other.fuel_cost;
+        && fuelCost == other.fuelCost;
   }
 }

@@ -47,19 +47,20 @@ public class MapEngine {
   /** this method is invoked when the user run the command info-country. */
   public void showInfoCountry() {
     Scanner scanner = Utils.scanner;
-    MessageCli.INSERT_COUNTRY.printMessage();
-
-    String countryName = scanner.nextLine().trim();
-    countryName = Utils.capitalizeFirstLetterOfEachWord(countryName);
-    Country country = mapGraph.getCountryByName(countryName);
+    Country country = null;
 
     // Keep asking for a valid country until the user provides one
     while (country == null) {
-      MessageCli.INVALID_COUNTRY.printMessage(countryName);
-      MessageCli.INSERT_COUNTRY.printMessage();
-      countryName = scanner.nextLine().trim();
-      countryName = Utils.capitalizeFirstLetterOfEachWord(countryName);
-      country = mapGraph.getCountryByName(countryName);
+      try {
+        MessageCli.INSERT_COUNTRY.printMessage();
+        String countryName = scanner.nextLine().trim();
+        countryName = Utils.capitalizeFirstLetterOfEachWord(countryName);
+
+        country = validateCountryName(countryName); // Validate the country name
+      } catch (InvalidCountryName e) {
+        // If the country is invalid, print an error message and continue the loop
+        MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
+      }
     }
 
     String continent = country.getContinent();
@@ -80,7 +81,31 @@ public class MapEngine {
     neighboursBuilder.append("]");
 
     MessageCli.COUNTRY_INFO.printMessage(
-        countryName, continent, String.valueOf(fuelCost), neighboursBuilder.toString());
+      country.getName(), continent, String.valueOf(fuelCost), neighboursBuilder.toString());
+  }
+
+  /**
+   * Validates the country name by checking if it exists in the graph.
+   *
+   * @param countryName The name of the country to validate
+   * @return The Country object if the name is valid
+   * @throws IllegalArgumentException If the country name is invalid
+   */
+  public Country validateCountryName(String countryName) {
+    Country country = mapGraph.getCountryByName(countryName);
+    if (country == null) {
+      throw new InvalidCountryName(countryName); // Throw exception if the country is invalid
+    }
+    return country; // Return the valid Country object
+  }
+
+  /**
+   * Custom exception to indicate that a country name is invalid.
+   */
+  public class InvalidCountryName extends IllegalArgumentException {
+    public InvalidCountryName(String countryName) {
+      super(countryName);
+    }
   }
 
   /** this method is invoked when the user run the command route. */
