@@ -14,7 +14,7 @@ public class MapGraph {
 
   public Country getCountryByName(String name) {
     for (Country country : countries.keySet()) {
-      if (country.getName().equalsIgnoreCase(name)) {
+      if (country.getName().equals(name)) {
         return country;
       }
     }
