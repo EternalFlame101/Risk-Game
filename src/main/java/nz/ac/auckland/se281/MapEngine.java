@@ -1,6 +1,7 @@
 package nz.ac.auckland.se281;
 
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Set;
 
@@ -65,20 +66,10 @@ public class MapEngine {
 
     String continent = country.getContinent();
     int fuelCost = country.getFuelCost();
-    Set<Country> neighbours = country.getNeighbours();
+    List<Country> neighbours = country.getNeighbours();
 
     // Format the neighbours list
-    StringBuilder neighboursBuilder = new StringBuilder();
-    neighboursBuilder.append("[");
-    for (Country neighbour : neighbours) {
-      neighboursBuilder.append(neighbour.getName()).append(", ");
-    }
-
-    if (neighboursBuilder.length() > 0) {
-      neighboursBuilder.setLength(neighboursBuilder.length() - 2); // Remove last space and comma
-    }
-
-    neighboursBuilder.append("]");
+    StringBuilder neighboursBuilder = displayListFormatter(neighbours);
 
     MessageCli.COUNTRY_INFO.printMessage(
       country.getName(), continent, String.valueOf(fuelCost), neighboursBuilder.toString());
@@ -147,5 +138,25 @@ public class MapEngine {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
       return; // Exit the method if no cross-border travel is needed
     }
+
+    // Find the route between the two countries
+    List<Country> route = mapGraph.findFastestRoute(startCountry, endCountry);
+
+    StringBuilder routeBuilder = displayListFormatter(route);
+
+    MessageCli.ROUTE_INFO.printMessage(routeBuilder.toString());
+  }
+
+  public StringBuilder displayListFormatter(List<Country> countries) {
+    StringBuilder sb = new StringBuilder();
+    sb.append("[");
+    for (Country country : countries) {
+      sb.append(country.getName()).append(", ");
+    }
+    if (sb.length() > 0) {
+      sb.setLength(sb.length() - 2); // Remove last space and comma
+    }
+    sb.append("]");
+    return sb;
   }
 }

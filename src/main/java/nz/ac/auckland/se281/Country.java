@@ -1,13 +1,13 @@
 package nz.ac.auckland.se281;
 
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Country {
   private String name;
   private String continent;
   private int fuelCost;
-  private Set<Country> neighbours;
+  private List<Country> neighbours;
 
   /**
    * Constructs a Country object with the specified name, continent, and fuel cost.
@@ -20,7 +20,7 @@ public class Country {
     this.name = name;
     this.continent = continent;
     this.fuelCost = fuelCost;
-    this.neighbours = new LinkedHashSet<>();
+    this.neighbours = new ArrayList<>();
   }
 
   public String getName() {
@@ -35,7 +35,7 @@ public class Country {
     return fuelCost;
   }
 
-  public Set<Country> getNeighbours() {
+  public List<Country> getNeighbours() {
     return neighbours;
   }
 
