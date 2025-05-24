@@ -109,5 +109,43 @@ public class MapEngine {
   }
 
   /** this method is invoked when the user run the command route. */
-  public void showRoute() {}
+  public void showRoute() {
+    Scanner scanner = Utils.scanner;
+    Country startCountry = null;
+    Country endCountry = null;
+
+    // Keep asking for a valid country until the user provides one
+    while (startCountry == null) {
+      try {
+        MessageCli.INSERT_SOURCE.printMessage();
+        String startCountryName = scanner.nextLine().trim();
+        startCountryName = Utils.capitalizeFirstLetterOfEachWord(startCountryName);
+
+        startCountry = validateCountryName(startCountryName); // Validate the country name
+      } catch (InvalidCountryName e) {
+        // If the country is invalid, print an error message and continue the loop
+        MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
+      }
+    }
+
+    // Keep asking for a valid country until the user provides one
+    while (endCountry == null) {
+      try {
+        MessageCli.INSERT_SOURCE.printMessage();
+        String endCountryName = scanner.nextLine().trim();
+        endCountryName = Utils.capitalizeFirstLetterOfEachWord(endCountryName);
+
+        endCountry = validateCountryName(endCountryName); // Validate the country name
+      } catch (InvalidCountryName e) {
+        // If the country is invalid, print an error message and continue the loop
+        MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
+      }
+    }
+
+    // Check if the start and end countries are the same
+    if (startCountry.equals(endCountry)) {
+      MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
+      return; // Exit the method if no cross-border travel is needed
+    }
+  }
 }
