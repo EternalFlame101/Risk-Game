@@ -1,9 +1,7 @@
 package nz.ac.auckland.se281;
 
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.Set;
 
 /** This class is the main entry point. */
 public class MapEngine {
@@ -72,7 +70,7 @@ public class MapEngine {
     StringBuilder neighboursBuilder = displayListFormatter(neighbours);
 
     MessageCli.COUNTRY_INFO.printMessage(
-      country.getName(), continent, String.valueOf(fuelCost), neighboursBuilder.toString());
+        country.getName(), continent, String.valueOf(fuelCost), neighboursBuilder.toString());
   }
 
   /**
@@ -90,9 +88,7 @@ public class MapEngine {
     return country; // Return the valid Country object
   }
 
-  /**
-   * Custom exception to indicate that a country name is invalid.
-   */
+  /** Custom exception to indicate that a country name is invalid. */
   public class InvalidCountryName extends IllegalArgumentException {
     public InvalidCountryName(String countryName) {
       super(countryName);

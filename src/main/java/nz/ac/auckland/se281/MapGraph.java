@@ -47,8 +47,6 @@ public class MapGraph {
   }
 
   public List<Country> findFastestRoute(Country startCountry, Country destinationCountry) {
-    // Map to track the parent of each country (used to reconstruct the path)
-    List<Country> path = new ArrayList<>();
     // Queue for BFS traversal
     Queue<List<Country>> queue = new LinkedList<>();
     // Set to track visited countries
@@ -71,7 +69,7 @@ public class MapGraph {
       }
 
       // Explore the neighbours of the current country
-      for (Country neighbour : countries.get(currentCountry)) {
+      for (Country neighbour : currentCountry.getNeighbours()) {
         if (!visited.contains(neighbour)) {
           visited.add(neighbour); // Mark the neighbour as visited
 
@@ -82,6 +80,6 @@ public class MapGraph {
       }
     }
 
-    return path;
+    return new ArrayList<>();
   }
 }
