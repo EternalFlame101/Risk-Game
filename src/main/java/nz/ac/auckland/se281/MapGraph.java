@@ -12,6 +12,12 @@ public class MapGraph {
     this.countries = new HashMap<>();
   }
 
+  /**
+   * Retrieves a Country object by its name.
+   *
+   * @param name the name of the country to retrieve
+   * @return the Country object if found, or null if not found
+   */
   public Country getCountryByName(String name) {
     for (Country country : countries.keySet()) {
       if (country.getName().equals(name)) {

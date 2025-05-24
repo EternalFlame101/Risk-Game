@@ -1,7 +1,7 @@
 package nz.ac.auckland.se281;
 
-import java.util.Set;
 import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class Country {
   private String name;
@@ -9,6 +9,13 @@ public class Country {
   private int fuel_cost;
   private Set<Country> neighbours;
 
+  /**
+   * Constructs a Country object with the specified name, continent, and fuel cost.
+   *
+   * @param name the name of the country
+   * @param continent the continent where the country is located
+   * @param fuel_cost the fuel cost associated with the country
+   */
   public Country(String name, String continent, int fuel_cost) {
     this.name = name;
     this.continent = continent;

@@ -20,6 +20,7 @@ public class MapEngine {
     List<String> countries = Utils.readCountries();
     List<String> adjacencies = Utils.readAdjacencies();
 
+    // First process the countries
     for (String countryLine : countries) {
       String[] parts = countryLine.split(",");
       String name = parts[0];
@@ -31,6 +32,7 @@ public class MapEngine {
       mapGraph.addCountry(country);
     }
 
+    // Now process the adjacencies
     for (String adjacencyLine : adjacencies) {
       String[] parts = adjacencyLine.split(",");
       Country country1 = mapGraph.getCountryByName(parts[0]);
@@ -51,6 +53,7 @@ public class MapEngine {
     countryName = Utils.capitalizeFirstLetterOfEachWord(countryName);
     Country country = mapGraph.getCountryByName(countryName);
 
+    // Keep asking for a valid country until the user provides one
     while (country == null) {
       MessageCli.INVALID_COUNTRY.printMessage(countryName);
       MessageCli.INSERT_COUNTRY.printMessage();
@@ -63,6 +66,7 @@ public class MapEngine {
     int fuelCost = country.getFuelCost();
     Set<Country> neighbours = country.getNeighbours();
 
+    // Format the neighbours list
     StringBuilder neighboursBuilder = new StringBuilder();
     neighboursBuilder.append("[");
     for (Country neighbour : neighbours) {
