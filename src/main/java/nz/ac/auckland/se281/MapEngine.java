@@ -1,7 +1,11 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
+import java.util.function.Function;
 
 /** This class is the main entry point. */
 public class MapEngine {
@@ -67,7 +71,8 @@ public class MapEngine {
     List<Country> neighbours = country.getNeighbours();
 
     // Format the neighbours list
-    StringBuilder neighboursBuilder = displayListFormatter(neighbours);
+    StringBuilder neighboursBuilder =
+        displayListFormatter(neighbours, neighbour -> neighbour.getName());
 
     MessageCli.COUNTRY_INFO.printMessage(
         country.getName(), continent, String.valueOf(fuelCost), neighboursBuilder.toString());
@@ -138,19 +143,76 @@ public class MapEngine {
     // Find the route between the two countries
     List<Country> route = mapGraph.findFastestRoute(startCountry, endCountry);
 
-    StringBuilder routeBuilder = displayListFormatter(route);
+    StringBuilder routeBuilder = displayListFormatter(route, country -> country.getName());
 
     MessageCli.ROUTE_INFO.printMessage(routeBuilder.toString());
+
+    // Calculate the total fuel cost for the route
+    int asiaFuelCost = 0;
+    int africaFuelCost = 0;
+    int europeFuelCost = 0;
+    int northAmericaFuelCost = 0;
+    int southAmericaFuelCost = 0;
+    int australiaFuelCost = 0;
+
+    for (Country country : route) {
+      String continent = country.getContinent();
+
+      // Skip the fuel cost for the start and end countries
+      if (!country.equals(startCountry) && !country.equals(endCountry)) {
+        switch (continent.toLowerCase()) {
+          case "asia":
+            asiaFuelCost += country.getFuelCost();
+            break;
+          case "africa":
+            africaFuelCost += country.getFuelCost();
+            break;
+          case "europe":
+            europeFuelCost += country.getFuelCost();
+            break;
+          case "north america":
+            northAmericaFuelCost += country.getFuelCost();
+            break;
+          case "south america":
+            southAmericaFuelCost += country.getFuelCost();
+            break;
+          case "australia":
+            australiaFuelCost += country.getFuelCost();
+            break;
+        }
+      }
+    }
+
+    Map<String, Integer> continents = new HashMap<>();
+
+    continents.put("Asia", asiaFuelCost);
+    continents.put("Africa", africaFuelCost);
+    continents.put("Europe", europeFuelCost);
+    continents.put("North America", northAmericaFuelCost);
+    continents.put("South America", southAmericaFuelCost);
+    continents.put("Australia", australiaFuelCost);
+
+    List<String> visitedContinents = new ArrayList<>();
+
+    for (Map.Entry<String, Integer> entry : continents.entrySet()) {
+      if (entry.getValue() > 0) {
+        visitedContinents.add(entry.getKey() + " (" + entry.getValue() + ")");
+      }
+    }
+
+    StringBuilder continentsBuilder = displayListFormatter(visitedContinents, s -> s);
+
+    MessageCli.CONTINENT_INFO.printMessage(continentsBuilder.toString());
   }
 
-  public StringBuilder displayListFormatter(List<Country> countries) {
+  public <T> StringBuilder displayListFormatter(List<T> items, Function<T, String> adapter) {
     StringBuilder sb = new StringBuilder();
     sb.append("[");
-    for (Country country : countries) {
-      sb.append(country.getName()).append(", ");
+    for (T item : items) {
+      sb.append(adapter.apply(item)).append(", ");
     }
-    if (sb.length() > 0) {
-      sb.setLength(sb.length() - 2); // Remove last space and comma
+    if (items.size() > 0) {
+      sb.setLength(sb.length() - 2); // Remove last comma and space
     }
     sb.append("]");
     return sb;
