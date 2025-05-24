@@ -170,9 +170,7 @@ public class MapEngine {
     List<String> visitedContinents = new ArrayList<>();
 
     for (Map.Entry<String, Integer> entry : continents.entrySet()) {
-      if (entry.getValue() > 0) {
-        visitedContinents.add(entry.getKey() + " (" + entry.getValue() + ")");
-      }
+      visitedContinents.add(entry.getKey() + " (" + entry.getValue() + ")");
     }
 
     StringBuilder continentsBuilder = displayListFormatter(visitedContinents, s -> s);
