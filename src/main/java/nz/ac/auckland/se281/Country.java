@@ -1,7 +1,7 @@
 package nz.ac.auckland.se281;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Country {
   private String name;
@@ -14,7 +14,7 @@ public class Country {
    *
    * @param name the name of the country
    * @param continent the continent where the country is located
-   * @param fuel_cost the fuel cost associated with the country
+   * @param fuelCost the fuel cost associated with the country
    */
   public Country(String name, String continent, int fuelCost) {
     this.name = name;

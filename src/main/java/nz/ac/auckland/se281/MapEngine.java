@@ -9,6 +9,13 @@ import java.util.function.Function;
 
 /** This class is the main entry point. */
 public class MapEngine {
+  /** Custom exception to indicate that a country name is invalid. */
+  public class InvalidCountryName extends IllegalArgumentException {
+    public InvalidCountryName(String countryName) {
+      super(countryName);
+    }
+  }
+
   private MapGraph mapGraph;
 
   public MapEngine() {
@@ -85,20 +92,6 @@ public class MapEngine {
    * @return The Country object if the name is valid
    * @throws IllegalArgumentException If the country name is invalid
    */
-  public Country validateCountryName(String countryName) {
-    Country country = mapGraph.getCountryByName(countryName);
-    if (country == null) {
-      throw new InvalidCountryName(countryName); // Throw exception if the country is invalid
-    }
-    return country; // Return the valid Country object
-  }
-
-  /** Custom exception to indicate that a country name is invalid. */
-  public class InvalidCountryName extends IllegalArgumentException {
-    public InvalidCountryName(String countryName) {
-      super(countryName);
-    }
-  }
 
   /** this method is invoked when the user run the command route. */
   public void showRoute() {
@@ -206,5 +199,13 @@ public class MapEngine {
     }
     sb.append("]");
     return sb;
+  }
+
+  public Country validateCountryName(String countryName) {
+    Country country = mapGraph.getCountryByName(countryName);
+    if (country == null) {
+      throw new InvalidCountryName(countryName); // Throw exception if the country is invalid
+    }
+    return country; // Return the valid Country object
   }
 }
