@@ -1,12 +1,16 @@
 package nz.ac.auckland.se281;
 
 import java.util.List;
+import java.util.Scanner;
+import java.util.Set;
 
 /** This class is the main entry point. */
 public class MapEngine {
+  private MapGraph mapGraph;
 
   public MapEngine() {
-    // add other code here if you wan
+    // add other code here if you want
+    mapGraph = new MapGraph();
     loadMap(); // keep this mehtod invocation
   }
 
@@ -15,10 +19,58 @@ public class MapEngine {
 
     List<String> countries = Utils.readCountries();
     List<String> adjacencies = Utils.readAdjacencies();
+
+    for (String countryLine : countries) {
+      String[] parts = countryLine.split(",");
+      String name = parts[0];
+      String continent = parts[1];
+      int fuelCost = Integer.parseInt(parts[2]);
+
+      // Create a Country object and add it to the graph
+      Country country = new Country(name, continent, fuelCost);
+      mapGraph.addCountry(country);
+    }
+
+    for (String adjacencyLine : adjacencies) {
+      String[] parts = adjacencyLine.split(",");
+      Country country1 = mapGraph.getCountryByName(parts[0]);
+
+      for (int i = 1; i < parts.length; i++) {
+        Country country2 = mapGraph.getCountryByName(parts[i]);
+        mapGraph.addAdjacency(country1, country2);
+      }
+    }
   }
 
   /** this method is invoked when the user run the command info-country. */
-  public void showInfoCountry() {}
+  public void showInfoCountry() {
+    Scanner scanner = Utils.scanner;
+    MessageCli.INSERT_COUNTRY.printMessage();
+
+    String countryName = scanner.nextLine().trim();
+    Country country = mapGraph.getCountryByName(countryName);
+
+    MessageCli.INVALID_COUNTRY.printMessage(countryName);
+
+    String continent = country.getContinent();
+    int fuelCost = country.getFuelCost();
+    Set<Country> neighbours = country.getNeighbours();
+
+    StringBuilder neighboursBuilder = new StringBuilder();
+    neighboursBuilder.append("[");
+    for (Country neighbour : neighbours) {
+      neighboursBuilder.append(neighbour.getName()).append(", ");
+    }
+
+    if (neighboursBuilder.length() > 0) {
+      neighboursBuilder.setLength(neighboursBuilder.length() - 2); // Remove last space and comma
+    }
+
+    neighboursBuilder.append("]");
+
+    MessageCli.COUNTRY_INFO.printMessage(
+        countryName, continent, String.valueOf(fuelCost), neighboursBuilder.toString());
+  }
 
   /** this method is invoked when the user run the command route. */
   public void showRoute() {}
