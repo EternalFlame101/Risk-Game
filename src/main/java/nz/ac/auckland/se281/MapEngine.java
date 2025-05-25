@@ -10,8 +10,8 @@ import java.util.function.Function;
 /** This class is the main entry point. */
 public class MapEngine {
   /** Custom exception to indicate that a country name is invalid. */
-  public class InvalidCountryName extends IllegalArgumentException {
-    public InvalidCountryName(String countryName) {
+  public class InvalidCountryNameException extends IllegalArgumentException {
+    public InvalidCountryNameException(String countryName) {
       super(countryName);
     }
   }
@@ -67,7 +67,7 @@ public class MapEngine {
         countryName = Utils.capitalizeFirstLetterOfEachWord(countryName);
 
         country = validateCountryName(countryName); // Validate the country name
-      } catch (InvalidCountryName e) {
+      } catch (InvalidCountryNameException e) {
         // If the country is invalid, print an error message and continue the loop
         MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
       }
@@ -99,7 +99,7 @@ public class MapEngine {
         startCountryName = Utils.capitalizeFirstLetterOfEachWord(startCountryName);
 
         startCountry = validateCountryName(startCountryName); // Validate the country name
-      } catch (InvalidCountryName e) {
+      } catch (InvalidCountryNameException e) {
         // If the country is invalid, print an error message and continue the loop
         MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
       }
@@ -113,7 +113,7 @@ public class MapEngine {
         endCountryName = Utils.capitalizeFirstLetterOfEachWord(endCountryName);
 
         endCountry = validateCountryName(endCountryName); // Validate the country name
-      } catch (InvalidCountryName e) {
+      } catch (InvalidCountryNameException e) {
         // If the country is invalid, print an error message and continue the loop
         MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
       }
@@ -198,12 +198,13 @@ public class MapEngine {
    *
    * @param countryName The name of the country to validate
    * @return The Country object if the name is valid
-   * @throws IllegalArgumentException If the country name is invalid
+   * @throws InvalidCountryNameException (Custom Execption) If the country name is invalid
    */
   public Country validateCountryName(String countryName) {
     Country country = mapGraph.getCountryByName(countryName);
     if (country == null) {
-      throw new InvalidCountryName(countryName); // Throw exception if the country is invalid
+      throw new InvalidCountryNameException(
+          countryName); // Throw exception if the country is invalid
     }
     return country; // Return the valid Country object
   }
