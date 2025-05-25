@@ -85,14 +85,6 @@ public class MapEngine {
         country.getName(), continent, String.valueOf(fuelCost), neighboursBuilder.toString());
   }
 
-  /**
-   * Validates the country name by checking if it exists in the graph.
-   *
-   * @param countryName The name of the country to validate
-   * @return The Country object if the name is valid
-   * @throws IllegalArgumentException If the country name is invalid
-   */
-
   /** this method is invoked when the user run the command route. */
   public void showRoute() {
     Scanner scanner = Utils.scanner;
@@ -201,6 +193,13 @@ public class MapEngine {
     return sb;
   }
 
+  /**
+   * Validates the country name by checking if it exists in the graph.
+   *
+   * @param countryName The name of the country to validate
+   * @return The Country object if the name is valid
+   * @throws IllegalArgumentException If the country name is invalid
+   */
   public Country validateCountryName(String countryName) {
     Country country = mapGraph.getCountryByName(countryName);
     if (country == null) {
