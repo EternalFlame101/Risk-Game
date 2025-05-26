@@ -43,7 +43,9 @@ public class MapGraph {
     countries.get(country2).add(country1);
 
     // Update the neighbours list in each Country object
-    country1.getNeighbours().add(country2);
+    if (!(country1.getNeighbours().contains(country2))) {
+      country1.getNeighbours().add(country2);
+    }
   }
 
   public List<Country> findFastestRoute(Country startCountry, Country destinationCountry) {
