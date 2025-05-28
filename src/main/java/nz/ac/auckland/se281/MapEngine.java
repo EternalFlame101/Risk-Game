@@ -10,7 +10,7 @@ import java.util.function.Function;
 /** This class is the main entry point. */
 public class MapEngine {
   /** Custom exception to indicate that a country name is invalid. */
-  public class InvalidCountryNameException extends IllegalArgumentException {
+  public class InvalidCountryNameException extends RuntimeException {
     public InvalidCountryNameException(String countryName) {
       super(countryName);
     }
@@ -172,6 +172,11 @@ public class MapEngine {
     }
 
     StringBuilder continentsBuilder = displayListFormatter(visitedContinents, s -> s);
+
+    if (maxFuelContinent.isEmpty()) {
+      // Take the first continent from continentsBuilder if no fuel cost was recorded
+      maxFuelContinent = continentsBuilder.substring(1, continentsBuilder.indexOf("]"));
+    }
 
     MessageCli.CONTINENT_INFO.printMessage(continentsBuilder.toString());
 
